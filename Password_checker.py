@@ -5,39 +5,48 @@ print("=======================================")
 passwords = [
     "zumra",
     "Zumra2004",
-    "A@9#K7!Lm2"
+    "A@9#K7!Lm2",
 ]
 
 print("\nPassword List")
-print("0 -", passwords[0])
-print("1 -", passwords[1])
-print("2 -", passwords[2])
+for index, password in enumerate(passwords):
+    print(index, "-", password)
 
 print("\nMenu")
 print("1 - Check a sample password")
 print("2 - Add your own password")
 
-choice = input("Choose an option (1-2): ")
+choice = input("Choose an option (1-2): ").strip()
 
 if choice == "2":
     new_password = input("Enter your password: ")
     passwords.append(new_password)
-    print("Password added successfuly.")
+    print("Password added successfully.")
     print("New index:", len(passwords) - 1)
+elif choice != "1":
+    print("Invalid menu selection.")
+    raise SystemExit
+
 print("\nCurrent Password List:")
-print(passwords)
+for index, password in enumerate(passwords):
+    print(index, "-", password)
 
-index = int(input("\nEnter password index: "))
-
-selected = passwords[index]
+try:
+    index = int(input("\nEnter password index: "))
+    selected = passwords[index]
+except (ValueError, IndexError):
+    print("Please enter a valid password index.")
+    raise SystemExit
 
 print("\nSelected Password:", selected)
 
-if len(selected) >= 12 and any(c.isdigit() for c in selected) and any (not c.isalnum() for c in selected):
+if (
+    len(selected) >= 12
+    and any(character.isdigit() for character in selected)
+    and any(not character.isalnum() for character in selected)
+):
     print("WHITE - Strong Password")
-
-elif len(selected) >= 8 and any(c.isdigit() for c in selected):
+elif len(selected) >= 8 and any(character.isdigit() for character in selected):
     print("GREY - Medium Password")
-
 else:
     print("BLACK - Weak Password")
