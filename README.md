@@ -1,15 +1,9 @@
-# password-strength-checker
+# Python Password Strength Checker
 
-A simple Python project that analyzes password strength.
+A command-line Python program that evaluates a selected password using length, number, and special-character checks.
 
-## Features
-- Analyze sample passwords
-- Add your own password
-- Check password strength
+## Run
 
-## Python Concepts
-- Lists
-- Indexing
-- Input
-- If / Elif / Else
-- Append 
+python Password_checker.py
+
+The repository contains sample passwords for learning purposes only. Do not use real passwords in source code.
